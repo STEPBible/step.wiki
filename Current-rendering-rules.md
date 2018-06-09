@@ -18,7 +18,7 @@
 * The reference
 * Show introductions
 
-# Divisions and paragphs, pre and post-verse content
+# Divisions and paragraphs, pre and post-verse content
 
 * paragraphs 
   * div[@type='paragraph'][@sID]" or 'p'
