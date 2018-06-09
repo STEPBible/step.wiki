@@ -17,59 +17,60 @@
 * The reference
 * Show introductions
 
-# Matching OSIS
+# Divisions and paragphs, pre and post-verse content
+
+* paragraphs 
+  * div[@type='paragraph'][@sID]" or 'p'
+  * Marks a new line (we use <span class='paragraph'></span> for start and 
+  * We don't render paragraphs in notes
+    
+* paragraph ends
+  * div[@type='paragraph'][@eID]
+  * Currently <br /> for end)
+
+* introduction (div[@type='introduction'][@sID], div[@type='introduction'][@eID]")
+  * Currently not included - believe ESV has some
+
 * div
   * x-center => center page
 
-
 * colophon (part of the original, finishes off an epistle)
-    ** styled similarly (https://www.stepbible.org/?q=|version=KJV|reference=Phil.4&options=HNVUG)
-* introduction (div[@type='introduction'][@sID], div[@type='introduction'][@eID]")
-    ** Currently not included - believe ESV has some
-* paragraphs 
-    * div[@type='paragraph'][@sID]" or 'p'
-    * Marks a new line (we use <span class='paragraph'></span> for start and 
-    * We don't render paragraphs in notes
-    
-* paragraph ends
-    * div[@type='paragraph'][@eID]
-    * Currently <br /> for end)
-
+  * styled similarly (https://www.stepbible.org/?q=|version=KJV|reference=Phil.4&options=HNVUG)
     
 * Versification issues (especially when comparing) - e.g. a multiple source version verses map to a single verse in the secondary version.
-    * div[@subType='x-duplicate'] (this is code I added to JSword - and might need to have that added to Sword - or use some other mechanism)
-    *  <span class="versification-notice duplicate-notice" international="duplicate_notice">*</span>
+  * div[@subType='x-duplicate'] (this is code I added to JSword - and might need to have that added to Sword - or use some other mechanism)
+  *  <span class="versification-notice duplicate-notice" international="duplicate_notice">*</span>
 
 * Versification issues (a verse in a secondary Bible is missed out entirely)
-    * x-omitted-verses
+  * x-omitted-verses
 
 * div[@type='x-p'] or milestone[@type = 'x-p']
-    * new paragraph
-    
+  * new paragraph
+ 
+# Rendering verses   
 * verse and verse[@sid]
-    * Find all x-preverse content
-        * For titles, render them in two different ways:
-            * Canonical titles should be be rendered the same colour (but bold) as the text. (Psalms have lots of examples of canonical titles)
-            * Non canonical titles should be a different colour/font/etc.
-            * *Canonical titles should always be rendered even if Headings option is turned off!*
+  * Find all x-preverse content
+    * For titles, render them in two different ways:
+      * Canonical titles should be be rendered the same colour (but bold) as the text. (Psalms have lots of examples of canonical titles)
+      * Non canonical titles should be a different colour/font/etc.
+      * **Canonical titles should always be rendered even if Headings option is turned off!**
     * Then render verse numbers
-        * Has a hover link with its OSIS ref & might be worth storing the v11n against it (at least against the book/version)
-        * For non simple views
-            * For interleaved/interleaved compare modes, we put the Book's name on each line under the verse number (https://www.stepbible.org/?q=version=ESV|reference=Col.1|version=KJV&options=HVNUG)
-            * For tabular views we put it once at the top of the columns
-            * For both these view we include Book & verse references
-        * Some modules will contain the verse number (@n attribute). Others won't so you'll need to use the OSIS ref to work out the number! 
+      * Has a hover link with its OSIS ref & might be worth storing the v11n against it (at least against the book/version)
+      * For non simple views
+        * For interleaved/interleaved compare modes, we put the Book's name on each line under the verse number (https://www.stepbible.org/?q=version=ESV|reference=Col.1|version=KJV&options=HVNUG)
+        * For tabular views we put it once at the top of the columns
+        * For both these view we include Book & verse references
+      * Some modules will contain the verse number (@n attribute). Others won't so you'll need to use the OSIS ref to work out the number! 
         * n should take priority. 
         * Note some modules have verse numbers like "9-11". They don't have an individual verse '10'
         * Similar rendering goes on in the notes columns            
     * Render the content
-        
     * For verse by verse view, insert a new line here.
 
-* Render the content:
+# Render the content
  * <a> - render a link - I think these are usually internal links (or external if commentaries)
  * <w>
- ** lemma = Strong number (often)
+ * lemma = Strong number (often)
  ** morph = robinson morphology
  ** Assume if morph then lemma exists (makes no sense to have grammar on its own)
  ** Ideally we should have some rules input by user to dictacte the styling / colouring of the grammar (Talk to David/Patrick about this)
