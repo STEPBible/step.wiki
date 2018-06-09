@@ -72,7 +72,7 @@
 * a
  * render a link - I think these are usually internal links (or external if commentaries)
 
-* <w>
+* w
   * lemma = Strong number (often)
   * morph = robinson morphology
   * Assume if morph then lemma exists (makes no sense to have grammar on its own)
