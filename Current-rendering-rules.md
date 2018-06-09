@@ -68,59 +68,62 @@
     * For verse by verse view, insert a new line here.
 
 # Render the content
- * <a> - render a link - I think these are usually internal links (or external if commentaries)
- * <w>
- * lemma = Strong number (often)
- ** morph = robinson morphology
- ** Assume if morph then lemma exists (makes no sense to have grammar on its own)
- ** Ideally we should have some rules input by user to dictacte the styling / colouring of the grammar (Talk to David/Patrick about this)
- ** css classes currently indexed into module (ought to change as per David/Patrick point)
- ** Morph has different colours
-    ** if robinson code starts with robinson: or ROBINSON:
-    **** singular vs plural
-    *** @number=="Singular" or @number == "Plural" in csv file 
-    *** Masculine (blue, ) vs Feminine (Red) vs Neuter (black)
-    **** gender class = "Feminine" (or "Masculine" or "Neuter")
- ** At the moment, strong number is rendered onto verse
- ** On hover we highlight all same strong numbers
- ** On hover, we ask server for related numbers and they are also highlighted in a slightly muted colour (hover over 'work' in Ex1:14 https://www.stepbible.org/?q=version=ESV|reference=Exod.1&options=HNVUG)
- * On UI, once clicked but not hovering over, words (same strong & related strongs) are all displayed in gray until next click
+* a
+ * render a link - I think these are usually internal links (or external if commentaries)
+
+* <w>
+  * lemma = Strong number (often)
+  * morph = robinson morphology
+  * Assume if morph then lemma exists (makes no sense to have grammar on its own)
+  * Ideally we should have some rules input by user to dictate the styling / colouring of the grammar (*Talk to David/Patrick about this*)
+  * css classes currently indexed into module (ought to change as per David/Patrick point)
+  * Morph has different colours
+    * if robinson code starts with robinson: or ROBINSON:
+      * singular vs plural
+        * @number=="Singular" or @number == "Plural" in csv file 
+      * Masculine (blue, ) vs Feminine (Red) vs Neuter (black)
+        * gender class = "Feminine" (or "Masculine" or "Neuter")
+ * At the moment, strong number is rendered onto word and the ui collects all the numbers to form the verse hover
+ * On hover, we highlight all same strong numbers immediately
+ * On hover, we also ask server for related numbers and they are also highlighted in a slightly muted colour (hover over 'work' in Ex1:14 https://www.stepbible.org/?q=version=ESV|reference=Exod.1&options=HNVUG)
+ * Once clicked but not hovering over, words (same strong & related strongs) are all displayed in gray until next click
  * Can't quite remember what the underline means (maybe David can help here)
  * Adding spaces if the next child is not a @type = seg and not a @type = x-punct (punctuation)
  and not @type = maqef and not @type = sof-pasuq 
 
- 
 * seg
-** Indicates a segment of a w word. Usually in Hebrew...
-** General modules
-*** looks like some modules declare their own font-face, font-size and color attributes in @type
-** Usually in ancient language modules
-*** @type = x-variant, indicates a variant of the word in the original
-*** @sub-type = x-class-1 or x-1
-*** We render these as notes (with specific CSS class, "note variant")
-*** If divide hebrew is one, we alternate two colours to display the different parts of the Hebrew word (classes segC1 & segC2)
+  * Indicates a segment of a w word. Usually in Hebrew...
+  * General modules
+    * looks like some modules declare their own font-face, font-size and color attributes in @type
+  * Usually in ancient language modules
+    * @type = x-variant, indicates a variant of the word in the original
+      * @sub-type = x-class-1 or x-1
+        * We render these as notes (with specific CSS class, "note variant")
+  * If divide hebrew is option is "On", 
+    * we alternate two colours to display the different parts of the Hebrew word (classes segC1 & segC2)
 
 * speaker 
-** if @who = Jesus, then check Words of Christ / Red Letter option
-** otherwise, mark-up a class (e.g. class='speech')
-
+  * if @who = Jesus, then check Words of Christ / Red Letter option
+  * otherwise, mark-up a class (e.g. class='speech')
 
 * title
-** For pre-verse titles (@subType = x-preverse)
+  * For pre-verse titles (@subType = x-preverse)
     * Canonical psalm titles (same colour as text), @canonical = true & @type = psalm, render a psalm heading
     * Other canonical titles (same colour as text), render @canonical = true
     * Otherwise render as CSS = "heading <@type>". 
         * x-speaker attribute (@type maybe on ESV for example)
-        ** mark as heading & italics - for example in Song of Solomons He vs She
+          * mark as heading & italics - for example in Song of Solomons He vs She
         * not sure how many others there are
-** Titles with levels
+
+  * Titles with levels
     * @level = 1/2/3/4/5, rendered as h1/h2/h3/h4/h5
     * all others rendered as h6
-** In JSword, can have x-gen, which is where the engine hads the heading, usually rendered as the long version of the verse number
+  * Xgen titles
+    * In JSword, can have x-gen, which is where the engine adds the heading, usually rendered as the long version of the verse number
     
 * abbr (abbreviations)
-** if @expansion, then use @expansion, 
-** if @expan use @expan
+  * if @expansion, then use @expansion, 
+  * if @expan use @expan
 
 * reference ( think within notes that are either cross-references or normal notes)
 ** Render as a link with a short verse name
