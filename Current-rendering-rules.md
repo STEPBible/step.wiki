@@ -19,7 +19,7 @@
 
 # Matching OSIS
 * div
-..* x-center => center page
+  * x-center => center page
 
 
 * colophon (part of the original, finishes off an epistle)
