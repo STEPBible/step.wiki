@@ -2,6 +2,7 @@
 * Incomplete  - line 1358 so far
 * Missing UI/JS impact on below
 * Real parsing at end of document to be completed
+* Missing interlinear displays
 
 # Input parameters from user
 * Removing Vowels (Hebrew)
@@ -84,12 +85,12 @@
         * @number=="Singular" or @number == "Plural" in csv file 
       * Masculine (blue, ) vs Feminine (Red) vs Neuter (black)
         * gender class = "Feminine" (or "Masculine" or "Neuter")
- * At the moment, strong number is rendered onto word and the ui collects all the numbers to form the verse hover
- * On hover, we highlight all same strong numbers immediately
- * On hover, we also ask server for related numbers and they are also highlighted in a slightly muted colour (hover over 'work' in Ex1:14 https://www.stepbible.org/?q=version=ESV|reference=Exod.1&options=HNVUG)
- * Once clicked but not hovering over, words (same strong & related strongs) are all displayed in gray until next click
- * Can't quite remember what the underline means (maybe David can help here)
- * Adding spaces if the next child is not a @type = seg and not a @type = x-punct (punctuation)
+   * At the moment, strong number is rendered onto word and the ui collects all the numbers to form the verse hover
+   * On hover, we highlight all same strong numbers immediately
+   * On hover, we also ask server for related numbers and they are also highlighted in a slightly muted colour (hover over 'work' in Ex1:14 https://www.stepbible.org/?q=version=ESV|reference=Exod.1&options=HNVUG)
+   * Once clicked but not hovering over, words (same strong & related strongs) are all displayed in gray until next click
+   * Can't quite remember what the underline means (maybe David can help here)
+   * Adding spaces if the next child is not a @type = seg and not a @type = x-punct (punctuation)
  and not @type = maqef and not @type = sof-pasuq 
 
 * seg
