@@ -23,7 +23,7 @@
 
 * paragraphs 
   * div[@type='paragraph'][@sID]" or 'p'
-  * Marks a new line (we use <span class='paragraph'></span> for start and 
+  * Marks a new line (we use `<span class='paragraph'></span>` for start and 
   * We don't render paragraphs in notes
     
 * paragraph ends
@@ -112,7 +112,7 @@
   * For pre-verse titles (@subType = x-preverse)
     * Canonical psalm titles (same colour as text), @canonical = true & @type = psalm, render a psalm heading
     * Other canonical titles (same colour as text), render @canonical = true
-    * Otherwise render as CSS = "heading <@type>". 
+    * Otherwise render as CSS = "`heading <@type>`". 
         * x-speaker attribute (@type maybe on ESV for example)
           * mark as heading & italics - for example in Song of Solomons He vs She
         * not sure how many others there are
@@ -159,7 +159,7 @@
   * That's a subhead - so we render class="head"
 
 * index (don't think we render these but they're marked with internal anchors):
-  * Rendered as <a name=@id class=index>
+  * Rendered as `<a name=@id class=index>`
 
 * inscription
   * You can find some in Daniel (inscription on the wall)
@@ -186,15 +186,15 @@ lg[@sid](think this is a list grouping - think NIV uses a lot of these as well a
   * Rendered with endLineGroup
 
 * lb (line break)
-  * render as < /p>, except if:
+  * render as `< /p>`, except if:
     * @type = 'x-continued' at which point we add class x-continued
 
 * list
   * if there are 'label' elements, then 
-    * Rendered as <dl class=list> for the list container & <dt class=label> & <dd class="item"> 
-    * If list within a list, then <dd class=list-wrapper>
+    * Rendered as `<dl class=list>` for the list container & `<dt class=label>` & `<dd class="item">` 
+    * If list within a list, then `<dd class=list-wrapper>`
   * if no label elements, then render as 
-    * <li class=item> and <li class="list-wrapper">
+    * `<li class=item>` and ``<li class="list-wrapper">``
 
 * Words of Christ
   * This can apply to lots of things, e.g. divineName, simple Text
