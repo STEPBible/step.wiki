@@ -19,7 +19,9 @@
 
 # Matching OSIS
 * div
-** x-center => center page
+.* x-center => center page
+
+
 * colophon (part of the original, finishes off an epistle)
     ** styled similarly (https://www.stepbible.org/?q=|version=KJV|reference=Phil.4&options=HNVUG)
 * introduction (div[@type='introduction'][@sID], div[@type='introduction'][@eID]")
