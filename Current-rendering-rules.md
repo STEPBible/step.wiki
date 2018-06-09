@@ -28,10 +28,10 @@
     
 * paragraph ends
   * div[@type='paragraph'][@eID]
-  * Currently <br /> for end)
+  * Currently `<br />` for end)
 
 * introduction (div[@type='introduction'][@sID], div[@type='introduction'][@eID]")
-  * Currently not included - believe ESV has some
+  * Currently not included - believe ESV has some (DIB: Yes, it does, and we have the rights to them if we wish)
 
 * div
   * x-center => center page
@@ -41,7 +41,7 @@
     
 * Versification issues (especially when comparing) - e.g. a multiple source version verses map to a single verse in the secondary version.
   * div[@subType='x-duplicate'] (this is code I added to JSword - and might need to have that added to Sword - or use some other mechanism)
-  *  <span class="versification-notice duplicate-notice" international="duplicate_notice">*</span>
+  *  `<span class="versification-notice duplicate-notice" international="duplicate_notice">*</span>`
 
 * Versification issues (a verse in a secondary Bible is missed out entirely)
   * x-omitted-verses
@@ -89,7 +89,7 @@
    * On hover, we highlight all same strong numbers immediately
    * On hover, we also ask server for related numbers and they are also highlighted in a slightly muted colour (hover over 'work' in Ex1:14 https://www.stepbible.org/?q=version=ESV|reference=Exod.1&options=HNVUG)
    * Once clicked but not hovering over, words (same strong & related strongs) are all displayed in gray until next click
-   * Can't quite remember what the underline means (maybe David can help here)
+   * Can't quite remember what the underline means (maybe David can help here)(DIB: nope, confuses me too)
    * Adding spaces if the next child is not a @type = seg and not a @type = x-punct (punctuation)
  and not @type = maqef and not @type = sof-pasuq 
 
@@ -134,7 +134,7 @@
 * caption
   * CSS class to indicate caption (think only used in modules with images - we only have 1 prototype at the moment)
  
-* catchWord (in Hebrew I think)
+* catchWord (in Hebrew I think) (DIB: Commonly used for comments on a translated word) 
   * if children have got rdg[@x-qere], then use hbFontSmall & put the text "(Ketiv)" in front
   * if has children of rdg, then put hbFontSmall
   * Render in bold otherwise
@@ -167,7 +167,7 @@
   * otherwise small caps
 
 * item (part of a list)
-  * David can provide some examples of lists
+  * e.g. Ezr.10.18-21 - see layout & OSIS XML [here](https://docs.google.com/document/d/1jB6o_2ghQWGFtFKXhm9c6pcFA5yQfo-GOEbO_FUpmww/edit)
   * rendered as li
 
 * lg 
